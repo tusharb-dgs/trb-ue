@@ -56,11 +56,10 @@ slide renders as a static hero with no controls.
 
 ### Behaviour
 
-- Autoplay every 6 seconds, with a progress bar on the active indicator.
-- Autoplay pauses while the pointer is over the carousel or focus is inside it, and the
-  pause/play button stops it completely (WCAG 2.2.2).
-- Indicators, previous/next buttons (tablet and up), left/right arrow keys and swipe on touch
-  devices.
+- Autoplay every 5 seconds, with a progress bar filling the active indicator.
+- The only visible controls are the indicator lines (one per slide); clicking one shows that slide.
+- Autoplay pauses while the pointer is over the carousel or focus is inside it.
+- Left/right arrow keys (when focus is inside the carousel) and swipe on touch devices also change slides.
 - Hidden slides are `aria-hidden` and their links are removed from the tab order.
 - `prefers-reduced-motion`: no autoplay and no animated transitions.
 - In Universal Editor, selecting a slide in the content tree shows that slide and stops autoplay.
@@ -72,9 +71,9 @@ Set on the block's **Options** field (multi-select, stored as block classes):
 
 | Option | Class | Effect |
 | --- | --- | --- |
-| *(default)* | — | Crossfade between slides with a slow zoom on the active image. |
+| *(default)* | — | Crossfade between slides. |
 | Slide transition | `slide` | Slides move horizontally instead of crossfading. |
-| No autoplay | `no-autoplay` | Slides only change when the visitor uses the controls; the pause button is hidden. |
+| No autoplay | `no-autoplay` | Slides only change when the visitor uses the indicators, arrow keys or swipe. |
 
 Both options can be combined.
 
@@ -86,11 +85,11 @@ Custom properties on `.hero-carousel` you can override:
 | --- | --- | --- |
 | `--hero-carousel-accent` | `#e4002b` | Active indicator colour |
 | `--hero-carousel-duration` | `800ms` | Transition length |
-| `--hero-carousel-delay` | `6000ms` | Progress bar length; keep in step with `AUTOPLAY_DELAY` in the JS |
+| `--hero-carousel-delay` | `5000ms` | Progress bar length; keep in step with `AUTOPLAY_DELAY` in the JS |
 
 ## Screenshots
 
-Desktop (1440px):
+Desktop (1280px):
 
 ![Hero carousel on desktop](screenshots/desktop.jpg)
 

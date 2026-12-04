@@ -1,7 +1,7 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
 
-const AUTOPLAY_DELAY = 6000;
+const AUTOPLAY_DELAY = 5000;
 
 /**
  * Splits the authored content cell of a slide into its parts.
@@ -141,10 +141,6 @@ export default function decorate(block) {
   indicators.setAttribute('role', 'group');
   indicators.setAttribute('aria-label', 'Choose slide');
 
-  const prev = createButton('hero-carousel-prev', 'Previous slide', '<span aria-hidden="true"></span>');
-  const next = createButton('hero-carousel-next', 'Next slide', '<span aria-hidden="true"></span>');
-  const toggle = createButton('hero-carousel-toggle', 'Pause slideshow', '<span aria-hidden="true"></span>');
-
   const dots = slides.map((slide, i) => {
     const dot = createButton('hero-carousel-indicator', `Show slide ${i + 1} of ${slides.length}`, '');
     dot.setAttribute('aria-controls', slide.id);
@@ -156,7 +152,7 @@ export default function decorate(block) {
     return dot;
   });
 
-  controls.append(indicators, prev, toggle, next);
+  controls.append(indicators);
   block.append(controls);
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -208,16 +204,11 @@ export default function decorate(block) {
     schedule();
   }
 
-  function setPlaying(value) {
-    playing = value;
-    block.classList.toggle('paused', !playing);
-    toggle.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
+  function stopAutoplay() {
+    playing = false;
+    block.classList.add('paused');
     schedule();
   }
-
-  prev.addEventListener('click', () => goTo(current - 1, true));
-  next.addEventListener('click', () => goTo(current + 1, true));
-  toggle.addEventListener('click', () => setPlaying(!playing));
 
   // pause while the user is interacting with the carousel
   const pauseFor = (state) => { hovering = state; schedule(); };
@@ -248,15 +239,12 @@ export default function decorate(block) {
     if (!e.detail?.selected) return;
     const slide = e.target.closest('.hero-carousel-slide');
     if (slide) {
-      setPlaying(false);
+      stopAutoplay();
       goTo(Number(slide.dataset.index));
     }
   });
 
-  if (!autoplayAllowed) {
-    toggle.hidden = true;
-    block.classList.add('paused');
-  }
+  if (!autoplayAllowed) block.classList.add('paused');
   setSlideVisibility();
   schedule();
 }

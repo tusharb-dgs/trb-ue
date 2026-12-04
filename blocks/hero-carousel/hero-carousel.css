@@ -7,7 +7,7 @@
 .hero-carousel {
   --hero-carousel-accent: #e4002b;
   --hero-carousel-duration: 800ms;
-  --hero-carousel-delay: 6000ms;
+  --hero-carousel-delay: 5000ms;
   --hero-carousel-index: 0;
 
   position: relative;
@@ -62,12 +62,6 @@
 .hero-carousel .hero-carousel-image img {
   object-fit: cover;
   object-position: 70% center;
-  transform: scale(1.06);
-  transition: transform calc(var(--hero-carousel-delay) + var(--hero-carousel-duration)) ease-out;
-}
-
-.hero-carousel .hero-carousel-slide.active .hero-carousel-image img {
-  transform: scale(1);
 }
 
 /* gradient so text stays readable on any image */
@@ -246,69 +240,6 @@
   to { width: 100%; }
 }
 
-.hero-carousel .hero-carousel-controls .hero-carousel-prev,
-.hero-carousel .hero-carousel-controls .hero-carousel-next,
-.hero-carousel .hero-carousel-controls .hero-carousel-toggle {
-  display: none;
-  width: 40px;
-  height: 40px;
-  border: 1px solid rgb(255 255 255 / 60%);
-  border-radius: 50%;
-  transition: background-color 200ms ease;
-}
-
-.hero-carousel .hero-carousel-controls .hero-carousel-toggle {
-  display: grid;
-  place-items: center;
-}
-
-.hero-carousel .hero-carousel-controls .hero-carousel-toggle[hidden] {
-  display: none;
-}
-
-.hero-carousel .hero-carousel-controls button:not(.hero-carousel-indicator):hover {
-  background-color: rgb(255 255 255 / 20%);
-}
-
-/* arrows */
-.hero-carousel .hero-carousel-prev span,
-.hero-carousel .hero-carousel-next span {
-  display: block;
-  width: 10px;
-  height: 10px;
-  margin: 0 auto;
-  border-top: 2px solid currentcolor;
-  border-right: 2px solid currentcolor;
-}
-
-.hero-carousel .hero-carousel-prev span {
-  transform: translateX(2px) rotate(-135deg);
-}
-
-.hero-carousel .hero-carousel-next span {
-  transform: translateX(-2px) rotate(45deg);
-}
-
-/* pause icon: two bars; play icon: triangle */
-.hero-carousel .hero-carousel-toggle span {
-  display: block;
-  width: 10px;
-  height: 12px;
-  border-left: 3px solid currentcolor;
-  border-right: 3px solid currentcolor;
-  box-sizing: border-box;
-}
-
-.hero-carousel.paused .hero-carousel-toggle span {
-  width: 0;
-  height: 0;
-  margin-left: 3px;
-  border-top: 7px solid transparent;
-  border-bottom: 7px solid transparent;
-  border-left: 11px solid currentcolor;
-  border-right: 0;
-}
-
 /* variant: slide - slides move horizontally instead of crossfading */
 .hero-carousel.slide .hero-carousel-slides {
   display: flex;
@@ -326,8 +257,7 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-carousel .hero-carousel-slide,
   .hero-carousel .hero-carousel-slide.active,
-  .hero-carousel.slide .hero-carousel-slides,
-  .hero-carousel .hero-carousel-image img {
+  .hero-carousel.slide .hero-carousel-slides {
     transition: none;
     transform: none;
   }
@@ -340,12 +270,6 @@
 
   .hero-carousel .hero-carousel-controls {
     padding: 0 32px;
-  }
-
-  .hero-carousel .hero-carousel-controls .hero-carousel-prev,
-  .hero-carousel .hero-carousel-controls .hero-carousel-next {
-    display: grid;
-    place-items: center;
   }
 }
 
