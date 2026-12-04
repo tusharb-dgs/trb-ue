@@ -1,0 +1,233 @@
+/* let the card track run to the right edge of the window without a page scrollbar */
+.carousel-cards-container {
+  overflow-x: clip;
+}
+
+.carousel-cards {
+  --carousel-cards-card-width: clamp(240px, 72vw, 280px);
+  --carousel-cards-gap: 16px;
+  --carousel-cards-radius: 16px;
+
+  container-type: inline-size;
+  display: grid;
+  grid-template-areas:
+    'heading'
+    'track'
+    'nav';
+  gap: 24px;
+}
+
+/* heading and nav are placed directly on the block grid */
+.carousel-cards .carousel-cards-intro {
+  display: contents;
+}
+
+.carousel-cards .carousel-cards-heading {
+  grid-area: heading;
+  margin: 0;
+  font-family: var(--body-font-family);
+  font-size: var(--heading-font-size-xl);
+  font-weight: 700;
+  line-height: 1.1;
+  color: inherit;
+}
+
+/* track */
+.carousel-cards .carousel-cards-track {
+  grid-area: track;
+  display: flex;
+  gap: var(--carousel-cards-gap);
+  min-width: 0;
+
+  /* bleed to the right edge of the window */
+  margin: 0 calc((100cqw - 100vw) / 2) 0 0;
+  padding: 0 calc((100vw - 100cqw) / 2) 0 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline-start: 0;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  list-style: none;
+}
+
+.carousel-cards .carousel-cards-track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-cards .carousel-cards-item {
+  flex: 0 0 var(--carousel-cards-card-width);
+  scroll-snap-align: start;
+}
+
+/* card */
+.carousel-cards .carousel-cards-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: var(--carousel-cards-radius);
+  background-color: #1a1a1a;
+  color: #fff;
+  text-decoration: none;
+  isolation: isolate;
+}
+
+.carousel-cards a.carousel-cards-card:hover {
+  color: #fff;
+  text-decoration: none;
+}
+
+.carousel-cards a.carousel-cards-card:focus-visible {
+  outline: 3px solid currentcolor;
+  outline-offset: 3px;
+}
+
+.carousel-cards .carousel-cards-image {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.carousel-cards .carousel-cards-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(0 0 0 / 75%) 0%, rgb(0 0 0 / 35%) 35%, rgb(0 0 0 / 0%) 60%);
+}
+
+.carousel-cards .carousel-cards-image img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter 300ms ease;
+}
+
+.carousel-cards a.carousel-cards-card:is(:hover, :focus-visible) .carousel-cards-image img {
+  filter: brightness(1.1);
+}
+
+.carousel-cards .carousel-cards-body {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+}
+
+.carousel-cards .carousel-cards-body p,
+.carousel-cards .carousel-cards-body .carousel-cards-title {
+  margin: 0;
+}
+
+.carousel-cards .carousel-cards-body .carousel-cards-eyebrow {
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 75%);
+}
+
+.carousel-cards .carousel-cards-body .carousel-cards-title {
+  font-family: var(--body-font-family);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: inherit;
+}
+
+.carousel-cards .carousel-cards-cta {
+  margin-top: 20px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.carousel-cards a.carousel-cards-card:is(:hover, :focus-visible) .carousel-cards-cta {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* previous / next */
+.carousel-cards .carousel-cards-nav {
+  grid-area: nav;
+  display: flex;
+  gap: 12px;
+}
+
+.carousel-cards .carousel-cards-nav[hidden] {
+  display: none;
+}
+
+.carousel-cards .carousel-cards-nav button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+
+  /* inverts with the section theme: light on dark sections, dark on light ones */
+  background-color: var(--text-color);
+  color: var(--background-color);
+  cursor: pointer;
+  transition: opacity 200ms ease;
+}
+
+.carousel-cards .carousel-cards-nav button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.carousel-cards .carousel-cards-nav button:focus-visible {
+  outline: 2px solid var(--text-color);
+  outline-offset: 3px;
+}
+
+.carousel-cards .carousel-cards-nav span {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid currentcolor;
+  border-right: 2px solid currentcolor;
+}
+
+.carousel-cards .carousel-cards-prev span {
+  transform: translateX(2px) rotate(-135deg);
+}
+
+.carousel-cards .carousel-cards-next span {
+  transform: translateX(-2px) rotate(45deg);
+}
+
+@media (width >= 900px) {
+  .carousel-cards {
+    --carousel-cards-card-width: 280px;
+    --carousel-cards-gap: 20px;
+
+    grid-template:
+      'heading track' auto
+      'nav track' 1fr
+      / minmax(200px, 25%) minmax(0, 1fr);
+    column-gap: 32px;
+  }
+
+  .carousel-cards .carousel-cards-nav {
+    align-self: end;
+  }
+
+  .carousel-cards .carousel-cards-heading {
+    font-size: var(--heading-font-size-xl);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-cards .carousel-cards-image img,
+  .carousel-cards .carousel-cards-nav button {
+    transition: none;
+  }
+}

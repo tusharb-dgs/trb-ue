@@ -16,6 +16,7 @@
       "hero-carousel",
       "cards",
       "feature-cards",
+      "carousel-cards",
       "columns",
       "fragment"
     ]
@@ -24,6 +25,12 @@
     "id": "cards",
     "components": [
       "card"
+    ]
+  },
+  {
+    "id": "carousel-cards",
+    "components": [
+      "case-card"
     ]
   },
   {

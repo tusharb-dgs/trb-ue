@@ -1,0 +1,100 @@
+{
+  "definitions": [
+    {
+      "title": "Carousel Cards",
+      "id": "carousel-cards",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Carousel Cards",
+              "model": "carousel-cards",
+              "filter": "carousel-cards"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Case Card",
+      "id": "case-card",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "Case Card",
+              "model": "case-card"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "carousel-cards",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "title",
+          "label": "Heading (optional)",
+          "value": ""
+        },
+        {
+          "component": "select",
+          "name": "titleType",
+          "label": "Heading Type",
+          "value": "h2",
+          "options": [
+            {
+              "name": "H2",
+              "value": "h2"
+            },
+            {
+              "name": "H3",
+              "value": "h3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "case-card",
+      "fields": [
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "image",
+          "label": "Background Image",
+          "multi": false
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "imageAlt",
+          "label": "Alt Text",
+          "value": ""
+        },
+        {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "text",
+          "label": "Text",
+          "description": "Client name, title (heading) and a link, e.g. \"Read case\". The link makes the whole card clickable.",
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "carousel-cards",
+      "components": [
+        "case-card"
+      ]
+    }
+  ]
+}

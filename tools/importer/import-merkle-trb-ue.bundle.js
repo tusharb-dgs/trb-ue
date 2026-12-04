@@ -34,13 +34,25 @@ var CustomImportScript = (() => {
     // feature cards (native size from assets.merkle.com)
     "the five patterns that make enterprise ai work_1080": "five-patterns-enterprise-ai.jpg",
     "ai-discoverable": "ai-discoverability-human-first.jpg",
-    "lbr2026-web-1920": "loyalty-barometer-report.jpg"
+    "lbr2026-web-1920": "loyalty-barometer-report.jpg",
+    // case cards ("Our work in action", Image-Card-L crops from assets.merkle.com)
+    "clarins-cs-featured-img-1080": "case-clarins.jpg",
+    "satair-cs-square-1080": "case-satair.jpg",
+    "burgerking-hero-banner-1080": "case-burger-king.jpg",
+    "merkle-cs-ulta-beauty-as-1920x1080": "case-ulta-beauty.jpg",
+    "novo-nordisk-cs-masonry-imgteasercard-gallery-square-1080": "case-novo-nordisk.jpg",
+    "under-armour-cs-square-1080": "case-under-armour.jpg",
+    hursqvarna_cs_image_1920x1080_2: "case-husqvarna.jpg",
+    "lumen-cs-featured-image": "case-lumen.jpg"
   };
   var MISSING_ALT = {
-    "party city 1920": "woman smiling under a colorful balloon arch outside a shop"
+    "party city 1920": "woman smiling under a colorful balloon arch outside a shop",
+    hursqvarna_cs_image_1920x1080_2: "woman checking her phone in a sunlit garden beside a robotic lawn mower"
   };
   var ALT_OVERRIDE = {
-    "ai-discoverable": "smiling woman in a blue sweater looking at her phone and holding a coffee cup"
+    "ai-discoverable": "smiling woman in a blue sweater looking at her phone and holding a coffee cup",
+    "satair-cs-square-1080": "hand holding a smartphone showing the Satair app",
+    "novo-nordisk-cs-masonry-imgteasercard-gallery-square-1080": "pipette dispensing pink liquid into a tray of lab sample tubes"
   };
   function damImage(img) {
     if (!(img == null ? void 0 : img.getAttribute("src"))) return null;
@@ -145,6 +157,48 @@ var CustomImportScript = (() => {
     });
     return [imageCell, content];
   }
+  function buildCaseCards(document) {
+    var _a;
+    const list = document.querySelector(".listcards .mer-carousel-items");
+    if (!list) return [];
+    const cells = [["Carousel Cards"]];
+    const headline = text((_a = list.closest(".listcards")) == null ? void 0 : _a.querySelector(".mer-lc-headline"));
+    if (headline) {
+      const h2 = document.createElement("h2");
+      h2.textContent = headline;
+      cells.push([h2]);
+    }
+    [...list.querySelectorAll(".mer-featured-card")].forEach((card) => {
+      const link = card.querySelector("a[href]");
+      const content = [];
+      const client = text(card.querySelector(".cmp-teaser__pretitle"));
+      const title = text(card.querySelector(".cmp-teaser__title"));
+      if (client) {
+        const p = document.createElement("p");
+        p.textContent = client;
+        content.push(p);
+      }
+      if (title) {
+        const h3 = document.createElement("h3");
+        h3.textContent = title;
+        content.push(h3);
+      }
+      if (link) {
+        const p = document.createElement("p");
+        const a = document.createElement("a");
+        a.href = new URL(link.getAttribute("href"), "https://www.merkle.com").href;
+        a.textContent = text(card.querySelector(".mer-link-text")) || "Read case";
+        p.append(a);
+        content.push(p);
+      }
+      const img = damImage(card.querySelector("img"));
+      cells.push([img ? [img] : "", content]);
+    });
+    return [
+      WebImporter.DOMUtils.createTable(cells, document),
+      WebImporter.DOMUtils.createTable([["Section Metadata"], ["style", "theme-dark"]], document)
+    ];
+  }
   var import_merkle_trb_ue_default = {
     transform: ({ document }) => {
       const main = document.createElement("main");
@@ -154,6 +208,8 @@ var CustomImportScript = (() => {
       main.append(WebImporter.DOMUtils.createTable(cells, document));
       const featureCards = buildFeatureCards(document);
       if (featureCards.length) main.append(document.createElement("hr"), ...featureCards);
+      const caseCards = buildCaseCards(document);
+      if (caseCards.length) main.append(document.createElement("hr"), ...caseCards);
       const meta = WebImporter.Blocks.getMetadata(document) || {};
       meta.Title = "Merkle | Hero Carousel";
       delete meta.Image;
