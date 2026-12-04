@@ -314,6 +314,44 @@
         "name": "rows",
         "value": "",
         "label": "Rows"
+      },
+      {
+        "component": "select",
+        "name": "classes",
+        "label": "Layout",
+        "description": "Column widths on desktop (900px and up). 2-column layouts apply to 2 columns, 3-column layouts to 3 columns; otherwise columns stay equal.",
+        "valueType": "string",
+        "value": "layout-equal",
+        "options": [
+          {
+            "name": "Equal",
+            "value": "layout-equal"
+          },
+          {
+            "name": "75 / 25",
+            "value": "layout-75-25"
+          },
+          {
+            "name": "25 / 75",
+            "value": "layout-25-75"
+          },
+          {
+            "name": "40 / 30 / 30",
+            "value": "layout-40-30-30"
+          },
+          {
+            "name": "50 / 25 / 25",
+            "value": "layout-50-25-25"
+          },
+          {
+            "name": "25 / 25 / 50",
+            "value": "layout-25-25-50"
+          },
+          {
+            "name": "25 / 50 / 25",
+            "value": "layout-25-50-25"
+          }
+        ]
       }
     ]
   },
