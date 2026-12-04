@@ -1,9 +1,11 @@
 /* global WebImporter */
 /**
- * Imports the Merkle homepage hero carousel (https://www.merkle.com/)
- * into the page /merkle-trb-ue as a Hero Carousel block.
+ * Imports content from the Merkle homepage (https://www.merkle.com/) into the
+ * page /merkle-trb-ue:
+ *   section 1: hero carousel  -> Hero Carousel block
+ *   section 2: "Our latest and greatest" -> heading, text and Feature Cards block
  *
- * Block table: one row per slide, two cells
+ * Hero Carousel table: one row per slide, two cells
  *   | image (with alt) | [eyebrow] heading [description] [cta1] [cta2] |
  */
 
@@ -18,12 +20,89 @@ const DAM_ASSETS = {
   'adaptive-experiences-powered-by-agentic-ai1': 'adaptive-experiences-agentic-ai.jpg',
   'party city 1920': 'party-city-shopify.jpg',
   'hero-image-1920': 'data-analytics-gap.jpg',
+  // feature cards (native size from assets.merkle.com)
+  'the five patterns that make enterprise ai work_1080': 'five-patterns-enterprise-ai.jpg',
+  'ai-discoverable': 'ai-discoverability-human-first.jpg',
+  'lbr2026-web-1920': 'loyalty-barometer-report.jpg',
 };
 
 // alt text for source images published without one
 const MISSING_ALT = {
   'party city 1920': 'woman smiling under a colorful balloon arch outside a shop',
 };
+
+// source alt text that only repeats the card title
+const ALT_OVERRIDE = {
+  'ai-discoverable': 'smiling woman in a blue sweater looking at her phone and holding a coffee cup',
+};
+
+function damImage(img) {
+  if (!img?.getAttribute('src')) return null;
+  // Scene7 asset name, e.g. .../is/image/merkle/Party%20City%201920?op_sharpen=1
+  const name = decodeURIComponent(new URL(img.getAttribute('src'), 'https://www.merkle.com').pathname
+    .split('/').pop().split(':')[0]).toLowerCase();
+  const file = DAM_ASSETS[name];
+  const el = img.ownerDocument.createElement('img');
+  el.src = file ? `${DAM_FOLDER}/${file}` : img.src;
+  el.alt = ALT_OVERRIDE[name] || img.getAttribute('alt') || MISSING_ALT[name] || '';
+  return el;
+}
+
+/**
+ * Feature Cards block: one row per card, three cells
+ *   | image (with alt) | [eyebrow] title link | width (50 or 25) |
+ * The first (featured) card is 50% wide, the rest 25%.
+ */
+function buildFeatureCards(document) {
+  const list = document.querySelector('.mer-featured-tgl');
+  if (!list) return [];
+  const els = [];
+
+  // section intro: the teaser right before the card list
+  const intro = list.previousElementSibling?.matches('.teaser') ? list.previousElementSibling : null;
+  const introTitle = text(intro?.querySelector('.cmp-teaser__title'));
+  const introText = text(intro?.querySelector('.cmp-teaser__description'));
+  if (introTitle) {
+    const h2 = document.createElement('h2');
+    h2.textContent = introTitle;
+    els.push(h2);
+  }
+  if (introText) {
+    const p = document.createElement('p');
+    p.textContent = introText;
+    els.push(p);
+  }
+
+  const cells = [['Feature Cards']];
+  [...list.querySelectorAll('.mer-featured-card')].forEach((card, i) => {
+    const link = card.querySelector('a[href]');
+    const content = [];
+    const eyebrow = text(card.querySelector('.cmp-teaser__pretitle'));
+    const title = text(card.querySelector('.cmp-teaser__title'));
+    if (eyebrow) {
+      const p = document.createElement('p');
+      p.textContent = eyebrow;
+      content.push(p);
+    }
+    if (title) {
+      const h3 = document.createElement('h3');
+      h3.textContent = title;
+      content.push(h3);
+    }
+    if (link) {
+      const p = document.createElement('p');
+      const a = document.createElement('a');
+      a.href = new URL(link.getAttribute('href'), 'https://www.merkle.com').href;
+      a.textContent = text(card.querySelector('.mer-link-text')) || 'Learn more';
+      p.append(a);
+      content.push(p);
+    }
+    const img = damImage(card.querySelector('img'));
+    cells.push([img ? [img] : '', content, i === 0 ? '50' : '25']);
+  });
+  els.push(WebImporter.DOMUtils.createTable(cells, document));
+  return els;
+}
 
 function desktopImage(item) {
   const img = item.querySelector('img');
@@ -86,6 +165,10 @@ export default {
     const cells = [['Hero Carousel']];
     items.forEach((item, i) => cells.push(buildSlide(item, i, document)));
     main.append(WebImporter.DOMUtils.createTable(cells, document));
+
+    // second section: "Our latest and greatest" feature cards
+    const featureCards = buildFeatureCards(document);
+    if (featureCards.length) main.append(document.createElement('hr'), ...featureCards);
 
     const meta = WebImporter.Blocks.getMetadata(document) || {};
     meta.Title = 'Merkle | Hero Carousel';

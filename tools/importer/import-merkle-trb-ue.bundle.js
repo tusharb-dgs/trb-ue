@@ -30,11 +30,75 @@ var CustomImportScript = (() => {
   var DAM_ASSETS = {
     "adaptive-experiences-powered-by-agentic-ai1": "adaptive-experiences-agentic-ai.jpg",
     "party city 1920": "party-city-shopify.jpg",
-    "hero-image-1920": "data-analytics-gap.jpg"
+    "hero-image-1920": "data-analytics-gap.jpg",
+    // feature cards (native size from assets.merkle.com)
+    "the five patterns that make enterprise ai work_1080": "five-patterns-enterprise-ai.jpg",
+    "ai-discoverable": "ai-discoverability-human-first.jpg",
+    "lbr2026-web-1920": "loyalty-barometer-report.jpg"
   };
   var MISSING_ALT = {
     "party city 1920": "woman smiling under a colorful balloon arch outside a shop"
   };
+  var ALT_OVERRIDE = {
+    "ai-discoverable": "smiling woman in a blue sweater looking at her phone and holding a coffee cup"
+  };
+  function damImage(img) {
+    if (!(img == null ? void 0 : img.getAttribute("src"))) return null;
+    const name = decodeURIComponent(new URL(img.getAttribute("src"), "https://www.merkle.com").pathname.split("/").pop().split(":")[0]).toLowerCase();
+    const file = DAM_ASSETS[name];
+    const el = img.ownerDocument.createElement("img");
+    el.src = file ? `${DAM_FOLDER}/${file}` : img.src;
+    el.alt = ALT_OVERRIDE[name] || img.getAttribute("alt") || MISSING_ALT[name] || "";
+    return el;
+  }
+  function buildFeatureCards(document) {
+    var _a;
+    const list = document.querySelector(".mer-featured-tgl");
+    if (!list) return [];
+    const els = [];
+    const intro = ((_a = list.previousElementSibling) == null ? void 0 : _a.matches(".teaser")) ? list.previousElementSibling : null;
+    const introTitle = text(intro == null ? void 0 : intro.querySelector(".cmp-teaser__title"));
+    const introText = text(intro == null ? void 0 : intro.querySelector(".cmp-teaser__description"));
+    if (introTitle) {
+      const h2 = document.createElement("h2");
+      h2.textContent = introTitle;
+      els.push(h2);
+    }
+    if (introText) {
+      const p = document.createElement("p");
+      p.textContent = introText;
+      els.push(p);
+    }
+    const cells = [["Feature Cards"]];
+    [...list.querySelectorAll(".mer-featured-card")].forEach((card, i) => {
+      const link = card.querySelector("a[href]");
+      const content = [];
+      const eyebrow = text(card.querySelector(".cmp-teaser__pretitle"));
+      const title = text(card.querySelector(".cmp-teaser__title"));
+      if (eyebrow) {
+        const p = document.createElement("p");
+        p.textContent = eyebrow;
+        content.push(p);
+      }
+      if (title) {
+        const h3 = document.createElement("h3");
+        h3.textContent = title;
+        content.push(h3);
+      }
+      if (link) {
+        const p = document.createElement("p");
+        const a = document.createElement("a");
+        a.href = new URL(link.getAttribute("href"), "https://www.merkle.com").href;
+        a.textContent = text(card.querySelector(".mer-link-text")) || "Learn more";
+        p.append(a);
+        content.push(p);
+      }
+      const img = damImage(card.querySelector("img"));
+      cells.push([img ? [img] : "", content, i === 0 ? "50" : "25"]);
+    });
+    els.push(WebImporter.DOMUtils.createTable(cells, document));
+    return els;
+  }
   function desktopImage(item) {
     const img = item.querySelector("img");
     if (!(img == null ? void 0 : img.src)) return null;
@@ -88,6 +152,8 @@ var CustomImportScript = (() => {
       const cells = [["Hero Carousel"]];
       items.forEach((item, i) => cells.push(buildSlide(item, i, document)));
       main.append(WebImporter.DOMUtils.createTable(cells, document));
+      const featureCards = buildFeatureCards(document);
+      if (featureCards.length) main.append(document.createElement("hr"), ...featureCards);
       const meta = WebImporter.Blocks.getMetadata(document) || {};
       meta.Title = "Merkle | Hero Carousel";
       delete meta.Image;
