@@ -1,0 +1,12 @@
+/* the heading keeps the site's global heading styles; only the alignment changes */
+.heading.left {
+  text-align: left;
+}
+
+.heading.center {
+  text-align: center;
+}
+
+.heading.right {
+  text-align: right;
+}
