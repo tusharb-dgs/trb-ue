@@ -26,15 +26,22 @@ var CustomImportScript = (() => {
   function text(el) {
     return el ? el.textContent.replace(/\s+/g, " ").trim() : "";
   }
+  var DAM_FOLDER = "/content/dam/tushar-eds-site/merkle-trb-ue";
+  var DAM_ASSETS = {
+    "adaptive-experiences-powered-by-agentic-ai1": "adaptive-experiences-agentic-ai.jpg",
+    "party city 1920": "party-city-shopify.jpg",
+    "hero-image-1920": "data-analytics-gap.jpg"
+  };
+  var MISSING_ALT = {
+    "party city 1920": "woman smiling under a colorful balloon arch outside a shop"
+  };
   function desktopImage(item) {
-    var _a;
-    const source = item.querySelector('source[media*="min-width: 1280px"]');
     const img = item.querySelector("img");
-    const src = ((_a = source == null ? void 0 : source.getAttribute("srcset")) == null ? void 0 : _a.split(" ")[0]) || (img == null ? void 0 : img.src);
-    if (!src) return null;
-    const url = new URL(src, "https://www.merkle.com");
-    url.search = "";
-    return { src: url.href, alt: (img == null ? void 0 : img.getAttribute("alt")) || "" };
+    if (!(img == null ? void 0 : img.src)) return null;
+    const name = decodeURIComponent(new URL(img.src, "https://www.merkle.com").pathname.split("/").pop().split(":")[0]).toLowerCase();
+    const file = DAM_ASSETS[name];
+    const src = file ? `${DAM_FOLDER}/${file}` : img.src;
+    return { src, alt: img.getAttribute("alt") || MISSING_ALT[name] || "" };
   }
   function buildSlide(item, index, document) {
     const image = desktopImage(item);

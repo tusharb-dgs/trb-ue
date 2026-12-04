@@ -11,14 +11,29 @@ function text(el) {
   return el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
 }
 
+// Slide images live in AEM Assets. The originals (1920x1080, downloaded from
+// assets.merkle.com) are shipped in the merkle-trb-ue content package.
+const DAM_FOLDER = '/content/dam/tushar-eds-site/merkle-trb-ue';
+const DAM_ASSETS = {
+  'adaptive-experiences-powered-by-agentic-ai1': 'adaptive-experiences-agentic-ai.jpg',
+  'party city 1920': 'party-city-shopify.jpg',
+  'hero-image-1920': 'data-analytics-gap.jpg',
+};
+
+// alt text for source images published without one
+const MISSING_ALT = {
+  'party city 1920': 'woman smiling under a colorful balloon arch outside a shop',
+};
+
 function desktopImage(item) {
-  const source = item.querySelector('source[media*="min-width: 1280px"]');
   const img = item.querySelector('img');
-  const src = source?.getAttribute('srcset')?.split(' ')[0] || img?.src;
-  if (!src) return null;
-  const url = new URL(src, 'https://www.merkle.com');
-  url.search = '';
-  return { src: url.href, alt: img?.getAttribute('alt') || '' };
+  if (!img?.src) return null;
+  // Scene7 asset name, e.g. .../is/image/merkle/Party%20City%201920?op_sharpen=1
+  const name = decodeURIComponent(new URL(img.src, 'https://www.merkle.com').pathname
+    .split('/').pop().split(':')[0]).toLowerCase();
+  const file = DAM_ASSETS[name];
+  const src = file ? `${DAM_FOLDER}/${file}` : img.src;
+  return { src, alt: img.getAttribute('alt') || MISSING_ALT[name] || '' };
 }
 
 function buildSlide(item, index, document) {
