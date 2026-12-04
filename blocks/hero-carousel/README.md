@@ -23,7 +23,7 @@ items (`hero-carousel-slide`). Each slide is one row with two cells.
 | Eyebrow | `content_eyebrow` | No | Short label above the heading, e.g. "Playbook". Shown in upper case. |
 | Heading | `content_heading` | Yes | Slide title. |
 | Heading Type | `content_headingType` | No | `h1`, `h2` (default) or `h3`. Use `h1` for the first slide only when the carousel is the page's main heading. |
-| Description | `content_description` | No | Rich text shown under the heading. |
+| Description | `content_description` | No | Short plain-text paragraph shown under the heading. (Plain text rather than rich text, so the CTAs that follow stay in their own fields.) |
 | Primary CTA Link / Text | `content_cta1`, `content_cta1Text` | No | Rendered as a solid white button. |
 | Secondary CTA Link / Text | `content_cta2`, `content_cta2Text` | No | Rendered as an outlined button. |
 

@@ -106,7 +106,7 @@
           ]
         },
         {
-          "component": "richtext",
+          "component": "text",
           "valueType": "string",
           "name": "content_description",
           "label": "Description (optional)",
