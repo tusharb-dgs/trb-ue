@@ -243,6 +243,39 @@
     ]
   },
   {
+    "id": "embed-video",
+    "fields": [
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "poster",
+        "label": "Thumbnail Image",
+        "multi": false
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "posterAlt",
+        "label": "Thumbnail Alt Text",
+        "value": ""
+      },
+      {
+        "component": "aem-content",
+        "name": "video",
+        "label": "Video",
+        "description": "An MP4 from AEM Assets, or a YouTube or Vimeo URL"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "title",
+        "label": "Video Title",
+        "description": "Used for the play button and video labels (screen readers)",
+        "value": ""
+      }
+    ]
+  },
+  {
     "id": "feature-card",
     "fields": [
       {

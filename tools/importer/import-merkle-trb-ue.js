@@ -6,7 +6,9 @@
  *   section 2: "Our latest and greatest" -> heading, text and Feature Cards block
  *   section 3: "Built for the experience economy" -> heading, text and Teaser block
  *              (Dark + Centered section styles)
- *   section 4: "Our work in action" -> Carousel Cards block (Dark section style)
+ *   section 4: "Partnering with ambitious brands" -> heading, text, buttons and Embed Video
+ *              (Dark + Centered section styles)
+ *   section 5: "Our work in action" -> Carousel Cards block (Dark section style)
  *
  * Hero Carousel table: one row per slide, two cells
  *   | image (with alt) | [eyebrow] heading [description] [cta1] [cta2] |
@@ -232,6 +234,59 @@ function buildSlide(item, index, document) {
   return [imageCell, content];
 }
 
+// the homepage sizzle reel and its cover, stored in AEM Assets
+const VIDEO = {
+  poster: `${DAM_FOLDER}/merkle-sizzle-reel-cover.jpg`,
+  posterAlt: 'UEFA EURO 2024 hospitality website on a laptop, surrounded by booking option cards',
+  video: `${DAM_FOLDER}/merkle-sizzle-reel.mp4`,
+  title: 'Merkle sizzle reel',
+};
+
+/**
+ * "Partnering with ambitious brands" section: heading, intro, two buttons and an
+ * Embed Video block. The section is Dark + Centered.
+ * Embed Video rows: | thumbnail image | video link | title |
+ */
+function buildVideoSection(document) {
+  const videoEl = document.querySelector('.cmp-video');
+  if (!videoEl) return [];
+  const els = [];
+  const intro = [...document.querySelectorAll('.cmp-teaser__title')]
+    .find((h) => text(h).startsWith('Partnering with ambitious brands'))?.closest('.teaser');
+  if (intro) {
+    const h2 = document.createElement('h2');
+    h2.textContent = text(intro.querySelector('.cmp-teaser__title'));
+    els.push(h2);
+    const desc = text(intro.querySelector('.cmp-teaser__description'));
+    if (desc) {
+      const p = document.createElement('p');
+      p.textContent = desc;
+      els.push(p);
+    }
+    // primary CTA in <strong>, secondary in <em>: the site's button convention
+    [...intro.querySelectorAll('.cmp-teaser__action-link')].slice(0, 2).forEach((link, i) => {
+      const p = document.createElement('p');
+      const wrap = document.createElement(i === 0 ? 'strong' : 'em');
+      const a = document.createElement('a');
+      a.href = new URL(link.getAttribute('href'), 'https://www.merkle.com').href;
+      a.textContent = text(link);
+      wrap.append(a);
+      p.append(wrap);
+      els.push(p);
+    });
+  }
+
+  const img = document.createElement('img');
+  img.src = VIDEO.poster;
+  img.alt = VIDEO.posterAlt;
+  const a = document.createElement('a');
+  a.href = VIDEO.video;
+  a.textContent = VIDEO.video;
+  els.push(WebImporter.DOMUtils.createTable([['Embed Video'], [img], [a], [VIDEO.title]], document));
+  els.push(WebImporter.DOMUtils.createTable([['Section Metadata'], ['style', 'theme-dark, centered']], document));
+  return els;
+}
+
 /**
  * Carousel Cards block ("Our work in action"):
  *   first row:  | heading |
@@ -297,7 +352,11 @@ export default {
     const teasers = buildTeasers(document);
     if (teasers.length) main.append(document.createElement('hr'), ...teasers);
 
-    // fourth section: "Our work in action" case cards on a dark section
+    // fourth section: "Partnering with ambitious brands" + sizzle reel video (dark, centered)
+    const videoSection = buildVideoSection(document);
+    if (videoSection.length) main.append(document.createElement('hr'), ...videoSection);
+
+    // fifth section: "Our work in action" case cards on a dark section
     const caseCards = buildCaseCards(document);
     if (caseCards.length) main.append(document.createElement('hr'), ...caseCards);
 

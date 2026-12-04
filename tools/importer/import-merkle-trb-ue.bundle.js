@@ -206,6 +206,49 @@ var CustomImportScript = (() => {
     });
     return [imageCell, content];
   }
+  var VIDEO = {
+    poster: `${DAM_FOLDER}/merkle-sizzle-reel-cover.jpg`,
+    posterAlt: "UEFA EURO 2024 hospitality website on a laptop, surrounded by booking option cards",
+    video: `${DAM_FOLDER}/merkle-sizzle-reel.mp4`,
+    title: "Merkle sizzle reel"
+  };
+  function buildVideoSection(document) {
+    var _a;
+    const videoEl = document.querySelector(".cmp-video");
+    if (!videoEl) return [];
+    const els = [];
+    const intro = (_a = [...document.querySelectorAll(".cmp-teaser__title")].find((h) => text(h).startsWith("Partnering with ambitious brands"))) == null ? void 0 : _a.closest(".teaser");
+    if (intro) {
+      const h2 = document.createElement("h2");
+      h2.textContent = text(intro.querySelector(".cmp-teaser__title"));
+      els.push(h2);
+      const desc = text(intro.querySelector(".cmp-teaser__description"));
+      if (desc) {
+        const p = document.createElement("p");
+        p.textContent = desc;
+        els.push(p);
+      }
+      [...intro.querySelectorAll(".cmp-teaser__action-link")].slice(0, 2).forEach((link, i) => {
+        const p = document.createElement("p");
+        const wrap = document.createElement(i === 0 ? "strong" : "em");
+        const a2 = document.createElement("a");
+        a2.href = new URL(link.getAttribute("href"), "https://www.merkle.com").href;
+        a2.textContent = text(link);
+        wrap.append(a2);
+        p.append(wrap);
+        els.push(p);
+      });
+    }
+    const img = document.createElement("img");
+    img.src = VIDEO.poster;
+    img.alt = VIDEO.posterAlt;
+    const a = document.createElement("a");
+    a.href = VIDEO.video;
+    a.textContent = VIDEO.video;
+    els.push(WebImporter.DOMUtils.createTable([["Embed Video"], [img], [a], [VIDEO.title]], document));
+    els.push(WebImporter.DOMUtils.createTable([["Section Metadata"], ["style", "theme-dark, centered"]], document));
+    return els;
+  }
   function buildCaseCards(document) {
     var _a;
     const list = document.querySelector(".listcards .mer-carousel-items");
@@ -259,6 +302,8 @@ var CustomImportScript = (() => {
       if (featureCards.length) main.append(document.createElement("hr"), ...featureCards);
       const teasers = buildTeasers(document);
       if (teasers.length) main.append(document.createElement("hr"), ...teasers);
+      const videoSection = buildVideoSection(document);
+      if (videoSection.length) main.append(document.createElement("hr"), ...videoSection);
       const caseCards = buildCaseCards(document);
       if (caseCards.length) main.append(document.createElement("hr"), ...caseCards);
       const meta = WebImporter.Blocks.getMetadata(document) || {};

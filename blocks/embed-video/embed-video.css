@@ -1,0 +1,120 @@
+.embed-video {
+  --embed-video-max-width: 960px;
+  --embed-video-play-size: 64px;
+
+  max-width: var(--embed-video-max-width);
+  margin: 0 auto;
+  padding-top: 24px;
+}
+
+.embed-video .embed-video-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: #000;
+}
+
+/* thumbnail */
+.embed-video .embed-video-poster,
+.embed-video .embed-video-poster img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.embed-video .embed-video-poster img {
+  object-fit: cover;
+}
+
+/* dim the thumbnail and fade its bottom edge into the section background */
+.embed-video .embed-video-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, transparent 70%, var(--background-color) 100%),
+    rgb(0 0 0 / 35%);
+  pointer-events: none;
+}
+
+.embed-video.is-playing .embed-video-frame::after {
+  display: none;
+}
+
+/* play button */
+.embed-video .embed-video-play {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: var(--embed-video-play-size);
+  height: var(--embed-video-play-size);
+  margin: 0;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background-color: rgb(0 0 0 / 30%);
+  color: #fff;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: background-color 200ms ease, transform 200ms ease;
+}
+
+.embed-video .embed-video-play:hover {
+  background-color: rgb(0 0 0 / 55%);
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.embed-video .embed-video-play:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+/* triangle, nudged right so it looks centred */
+.embed-video .embed-video-play span {
+  display: block;
+  width: 0;
+  height: 0;
+  margin-left: 5px;
+  border-top: 12px solid transparent;
+  border-bottom: 12px solid transparent;
+  border-left: 20px solid currentcolor;
+}
+
+/* the playing video or embed */
+.embed-video .embed-video-media {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background-color: #000;
+}
+
+@media (width >= 900px) {
+  .embed-video {
+    --embed-video-play-size: 76px;
+  }
+
+  .embed-video .embed-video-play span {
+    margin-left: 6px;
+    border-top-width: 14px;
+    border-bottom-width: 14px;
+    border-left-width: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .embed-video .embed-video-play {
+    transition: none;
+  }
+
+  .embed-video .embed-video-play:hover {
+    transform: translate(-50%, -50%);
+  }
+}

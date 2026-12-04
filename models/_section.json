@@ -61,6 +61,7 @@
         "feature-cards",
         "carousel-cards",
         "teaser",
+        "embed-video",
         "columns",
         "fragment"
       ]
