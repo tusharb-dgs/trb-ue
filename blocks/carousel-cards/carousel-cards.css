@@ -1,14 +1,9 @@
-/* let the card track run to the right edge of the window without a page scrollbar */
-.carousel-cards-container {
-  overflow-x: clip;
-}
-
 .carousel-cards {
-  --carousel-cards-card-width: clamp(240px, 72vw, 280px);
+  /* number of cards fully visible at a time: 1 on phones, 2 on tablets, 3 on desktop */
+  --carousel-cards-visible: 1;
   --carousel-cards-gap: 16px;
   --carousel-cards-radius: 16px;
 
-  container-type: inline-size;
   display: grid;
   grid-template-areas:
     'heading'
@@ -38,10 +33,8 @@
   display: flex;
   gap: var(--carousel-cards-gap);
   min-width: 0;
-
-  /* bleed to the right edge of the window */
-  margin: 0 calc((100cqw - 100vw) / 2) 0 0;
-  padding: 0 calc((100vw - 100cqw) / 2) 0 0;
+  margin: 0;
+  padding: 0;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-padding-inline-start: 0;
@@ -54,8 +47,13 @@
   display: none;
 }
 
+/* each card takes an exact share of the track, so exactly N cards fit side by side */
 .carousel-cards .carousel-cards-item {
-  flex: 0 0 var(--carousel-cards-card-width);
+  flex: 0 0 calc(
+    (100% - (var(--carousel-cards-visible) - 1) * var(--carousel-cards-gap))
+    / var(--carousel-cards-visible)
+  );
+  min-width: 0;
   scroll-snap-align: start;
 }
 
@@ -64,7 +62,9 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  aspect-ratio: 9 / 16;
+
+  /* a single full-width card on phones would be very tall at 9:16 */
+  aspect-ratio: 3 / 4;
   overflow: hidden;
   border-radius: var(--carousel-cards-radius);
   background-color: #1a1a1a;
@@ -204,10 +204,20 @@
   transform: translateX(-2px) rotate(45deg);
 }
 
+@media (width >= 600px) {
+  .carousel-cards {
+    --carousel-cards-visible: 2;
+  }
+
+  .carousel-cards .carousel-cards-card {
+    aspect-ratio: 9 / 16;
+  }
+}
+
 @media (width >= 900px) {
   .carousel-cards {
-    --carousel-cards-card-width: 280px;
-    --carousel-cards-gap: 20px;
+    --carousel-cards-visible: 3;
+    --carousel-cards-gap: 16px;
 
     grid-template:
       'heading track' auto

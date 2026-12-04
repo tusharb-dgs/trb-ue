@@ -58,11 +58,15 @@ Delivered markup:
 
 ## Layout and behavior
 
-| | Desktop (≥ 900px) | Tablet / phone |
-| --- | --- | --- |
-| Heading | Left column (25%) | Above the cards |
-| Cards | 280px wide, 9:16, run off the right edge of the window so the next card peeks in | 240–280px wide |
-| Buttons | Bottom of the left column | Below the cards |
+| | Desktop (≥ 900px) | Tablet (600–899px) | Phone (< 600px) |
+| --- | --- | --- | --- |
+| Heading | Left column (25%) | Above the cards | Above the cards |
+| Cards visible | **exactly 3**, 9:16 | exactly 2, 9:16 | 1, 3:4 |
+| Buttons | Bottom of the left column | Below the cards | Below the cards |
+
+Each card takes an exact share of the card area (its width minus the gaps, divided by the
+number of visible cards), so no partial card shows at the edge; the rest are reached with the
+buttons, by swiping or by scrolling.
 
 - Previous / next scroll by one card with smooth scrolling (instant with reduced motion). Each
   button is disabled at its end, and both are hidden when all cards fit.
@@ -79,8 +83,8 @@ Custom properties on `.carousel-cards`:
 
 | Property | Default | Purpose |
 | --- | --- | --- |
-| `--carousel-cards-card-width` | `280px` (phones `clamp(240px, 72vw, 280px)`) | Card width |
-| `--carousel-cards-gap` | `20px` (phones `16px`) | Space between cards |
+| `--carousel-cards-visible` | `3` (tablet `2`, phones `1`) | Number of cards fully visible at a time |
+| `--carousel-cards-gap` | `16px` | Space between cards |
 | `--carousel-cards-radius` | `16px` | Card corner radius |
 
 ## Accessibility
