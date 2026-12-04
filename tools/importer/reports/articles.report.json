@@ -1,0 +1,8 @@
+{
+  "status": "success",
+  "url": "http://localhost:3000/content/index?article=index",
+  "path": "articles",
+  "timestamp": "2026-12-04T13:33:11.049Z",
+  "page": "articles",
+  "importScript": "4e5928de1063"
+}

@@ -21,6 +21,34 @@
           "name": "keywords",
           "multi": true,
           "label": "Keywords"
+        },
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "image",
+          "label": "Image",
+          "description": "Social sharing and listing image (e.g. in the Article List block)",
+          "multi": false
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "author",
+          "label": "Author"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "category",
+          "label": "Category",
+          "description": "Used by the Article List filters"
+        },
+        {
+          "component": "date-time",
+          "valueType": "date",
+          "name": "publication-date",
+          "label": "Publication Date",
+          "description": "Used to sort and show dates in the Article List block"
         }
       ]
     }

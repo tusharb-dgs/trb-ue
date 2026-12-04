@@ -1,0 +1,6 @@
+http://localhost:3000/content/index?article=index
+http://localhost:3000/content/index?article=first-party-data-playbook
+http://localhost:3000/content/index?article=agentic-ai-in-customer-experience
+http://localhost:3000/content/index?article=loyalty-programs-that-last
+http://localhost:3000/content/index?article=composable-commerce-checklist
+http://localhost:3000/content/index?article=measuring-ai-readiness

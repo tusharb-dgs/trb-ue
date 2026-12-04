@@ -1,0 +1,73 @@
+{
+  "definitions": [
+    {
+      "title": "Article List",
+      "id": "article-list",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Article List",
+              "model": "article-list",
+              "key-value": true,
+              "sort": "newest",
+              "pagesize": 6,
+              "filters": true
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "article-list",
+      "fields": [
+        {
+          "component": "aem-content",
+          "name": "parent",
+          "label": "Parent Path",
+          "description": "The page whose child pages are listed, e.g. /articles"
+        },
+        {
+          "component": "select",
+          "name": "sort",
+          "label": "Sort",
+          "value": "newest",
+          "options": [
+            {
+              "name": "Newest first",
+              "value": "newest"
+            },
+            {
+              "name": "Oldest first",
+              "value": "oldest"
+            },
+            {
+              "name": "Title (A–Z)",
+              "value": "title"
+            }
+          ]
+        },
+        {
+          "component": "number",
+          "valueType": "number",
+          "name": "pagesize",
+          "label": "Page Size",
+          "description": "Articles shown at first and per \"Show more\" click",
+          "value": 6
+        },
+        {
+          "component": "boolean",
+          "valueType": "boolean",
+          "name": "filters",
+          "label": "Show Filters",
+          "description": "Show category filter buttons above the list",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "filters": []
+}

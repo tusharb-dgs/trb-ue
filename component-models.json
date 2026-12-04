@@ -20,6 +20,34 @@
         "name": "keywords",
         "multi": true,
         "label": "Keywords"
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "image",
+        "label": "Image",
+        "description": "Social sharing and listing image (e.g. in the Article List block)",
+        "multi": false
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "author",
+        "label": "Author"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "category",
+        "label": "Category",
+        "description": "Used by the Article List filters"
+      },
+      {
+        "component": "date-time",
+        "valueType": "date",
+        "name": "publication-date",
+        "label": "Publication Date",
+        "description": "Used to sort and show dates in the Article List block"
       }
     ]
   },
@@ -146,6 +174,53 @@
             "value": "theme-dark"
           }
         ]
+      }
+    ]
+  },
+  {
+    "id": "article-list",
+    "fields": [
+      {
+        "component": "aem-content",
+        "name": "parent",
+        "label": "Parent Path",
+        "description": "The page whose child pages are listed, e.g. /articles"
+      },
+      {
+        "component": "select",
+        "name": "sort",
+        "label": "Sort",
+        "value": "newest",
+        "options": [
+          {
+            "name": "Newest first",
+            "value": "newest"
+          },
+          {
+            "name": "Oldest first",
+            "value": "oldest"
+          },
+          {
+            "name": "Title (A–Z)",
+            "value": "title"
+          }
+        ]
+      },
+      {
+        "component": "number",
+        "valueType": "number",
+        "name": "pagesize",
+        "label": "Page Size",
+        "description": "Articles shown at first and per \"Show more\" click",
+        "value": 6
+      },
+      {
+        "component": "boolean",
+        "valueType": "boolean",
+        "name": "filters",
+        "label": "Show Filters",
+        "description": "Show category filter buttons above the list",
+        "value": true
       }
     ]
   },
