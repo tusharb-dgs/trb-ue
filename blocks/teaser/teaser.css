@@ -1,0 +1,92 @@
+.teaser {
+  --teaser-gap: 40px;
+  --teaser-image-size: 200px;
+
+  padding-top: 24px;
+}
+
+.teaser .teaser-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--teaser-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.teaser .teaser-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* image: centred above the text */
+.teaser .teaser-item-image {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+.teaser .teaser-item-image picture,
+.teaser .teaser-item-image img {
+  display: block;
+  width: var(--teaser-image-size);
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+/* text: inherits the section colours, so it works on Dark and light sections */
+.teaser .teaser-item-body {
+  color: inherit;
+}
+
+.teaser .teaser-item-body .teaser-item-title {
+  margin: 0 0 16px;
+  font-family: var(--body-font-family);
+  font-size: var(--heading-font-size-xs);
+  font-weight: 700;
+  line-height: 1.3;
+  color: inherit;
+}
+
+.teaser .teaser-item-text {
+  font-size: var(--body-font-size-xs);
+  line-height: 1.45;
+}
+
+.teaser .teaser-item-text p {
+  margin: 0 0 0.75em;
+}
+
+.teaser .teaser-item-text p:last-child,
+.teaser .teaser-item-text .prosemirror-editor:last-child p {
+  margin-bottom: 0;
+}
+
+@media (width >= 600px) {
+  .teaser .teaser-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 48px 32px;
+  }
+}
+
+@media (width >= 900px) {
+  .teaser {
+    padding-top: 48px;
+  }
+
+  .teaser .teaser-list {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 48px 40px;
+  }
+
+  .teaser .teaser-item-image {
+    margin-bottom: 56px;
+  }
+
+  .teaser .teaser-item-body .teaser-item-title {
+    margin-bottom: 32px;
+  }
+}

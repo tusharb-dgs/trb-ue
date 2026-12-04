@@ -43,8 +43,19 @@ var CustomImportScript = (() => {
     "novo-nordisk-cs-masonry-imgteasercard-gallery-square-1080": "case-novo-nordisk.jpg",
     "under-armour-cs-square-1080": "case-under-armour.jpg",
     hursqvarna_cs_image_1920x1080_2: "case-husqvarna.jpg",
-    "lumen-cs-featured-image": "case-lumen.jpg"
+    "lumen-cs-featured-image": "case-lumen.jpg",
+    // teaser items ("Built for the experience economy", 1080x1080 on black)
+    "merkle-gtm-shape_gba-lotus_black_1080": "teaser-growth-business-agility.jpg",
+    "merkle-gtm_shape_frt-chrys_black_1080": "teaser-future-ready-technology.jpg",
+    "merkle-gmt-shape_cfe-cherry-b_black_1080": "teaser-customer-first-experiences.jpg",
+    "merkle-gtm-shape_ble-camellia_black_1080": "teaser-brand-loyalty-engagement.jpg"
   };
+  var DECORATIVE = /* @__PURE__ */ new Set([
+    "merkle-gtm-shape_gba-lotus_black_1080",
+    "merkle-gtm_shape_frt-chrys_black_1080",
+    "merkle-gmt-shape_cfe-cherry-b_black_1080",
+    "merkle-gtm-shape_ble-camellia_black_1080"
+  ]);
   var MISSING_ALT = {
     "party city 1920": "woman smiling under a colorful balloon arch outside a shop",
     hursqvarna_cs_image_1920x1080_2: "woman checking her phone in a sunlit garden beside a robotic lawn mower"
@@ -60,8 +71,46 @@ var CustomImportScript = (() => {
     const file = DAM_ASSETS[name];
     const el = img.ownerDocument.createElement("img");
     el.src = file ? `${DAM_FOLDER}/${file}` : img.src;
-    el.alt = ALT_OVERRIDE[name] || img.getAttribute("alt") || MISSING_ALT[name] || "";
+    el.alt = DECORATIVE.has(name) ? "" : ALT_OVERRIDE[name] || img.getAttribute("alt") || MISSING_ALT[name] || "";
     return el;
+  }
+  function buildTeasers(document) {
+    var _a, _b;
+    const intro = (_a = [...document.querySelectorAll(".cmp-teaser__title")].find((h) => text(h) === "Built for the experience economy")) == null ? void 0 : _a.closest(".teaser");
+    if (!intro) return [];
+    const els = [];
+    const h2 = document.createElement("h2");
+    h2.textContent = text(intro.querySelector(".cmp-teaser__title"));
+    els.push(h2);
+    const introText = text(intro.querySelector(".cmp-teaser__description"));
+    if (introText) {
+      const p = document.createElement("p");
+      p.textContent = introText;
+      els.push(p);
+    }
+    const cells = [["Teaser"]];
+    let el = intro.nextElementSibling;
+    while ((el == null ? void 0 : el.matches(".container")) && el.querySelector(".cmp-image") && el.querySelector(".cmp-text")) {
+      let img = el.querySelector(".cmp-image img");
+      if (!(img == null ? void 0 : img.getAttribute("src"))) {
+        img = document.createElement("img");
+        img.src = ((_b = el.querySelector("[data-cmp-src]")) == null ? void 0 : _b.getAttribute("data-cmp-src")) || "";
+      }
+      const title = text(el.querySelector(".cmp-text h1, .cmp-text h2, .cmp-text h3, .cmp-text h4, .cmp-text h5, .cmp-text h6"));
+      const h3 = document.createElement("h3");
+      h3.textContent = title;
+      const body = [...el.querySelectorAll(".cmp-text p")].filter((p) => text(p)).map((p) => {
+        const np = document.createElement("p");
+        np.textContent = text(p);
+        return np;
+      });
+      const image = damImage(img);
+      cells.push([image ? [image] : "", title ? h3 : "", body]);
+      el = el.nextElementSibling;
+    }
+    els.push(WebImporter.DOMUtils.createTable(cells, document));
+    els.push(WebImporter.DOMUtils.createTable([["Section Metadata"], ["style", "theme-dark, centered"]], document));
+    return els;
   }
   function buildFeatureCards(document) {
     var _a;
@@ -208,6 +257,8 @@ var CustomImportScript = (() => {
       main.append(WebImporter.DOMUtils.createTable(cells, document));
       const featureCards = buildFeatureCards(document);
       if (featureCards.length) main.append(document.createElement("hr"), ...featureCards);
+      const teasers = buildTeasers(document);
+      if (teasers.length) main.append(document.createElement("hr"), ...teasers);
       const caseCards = buildCaseCards(document);
       if (caseCards.length) main.append(document.createElement("hr"), ...caseCards);
       const meta = WebImporter.Blocks.getMetadata(document) || {};

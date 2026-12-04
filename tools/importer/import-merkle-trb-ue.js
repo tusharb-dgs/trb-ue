@@ -4,7 +4,9 @@
  * page /merkle-trb-ue:
  *   section 1: hero carousel  -> Hero Carousel block
  *   section 2: "Our latest and greatest" -> heading, text and Feature Cards block
- *   section 3: "Our work in action" -> Carousel Cards block (Dark section style)
+ *   section 3: "Built for the experience economy" -> heading, text and Teaser block
+ *              (Dark + Centered section styles)
+ *   section 4: "Our work in action" -> Carousel Cards block (Dark section style)
  *
  * Hero Carousel table: one row per slide, two cells
  *   | image (with alt) | [eyebrow] heading [description] [cta1] [cta2] |
@@ -34,7 +36,20 @@ const DAM_ASSETS = {
   'under-armour-cs-square-1080': 'case-under-armour.jpg',
   hursqvarna_cs_image_1920x1080_2: 'case-husqvarna.jpg',
   'lumen-cs-featured-image': 'case-lumen.jpg',
+  // teaser items ("Built for the experience economy", 1080x1080 on black)
+  'merkle-gtm-shape_gba-lotus_black_1080': 'teaser-growth-business-agility.jpg',
+  'merkle-gtm_shape_frt-chrys_black_1080': 'teaser-future-ready-technology.jpg',
+  'merkle-gmt-shape_cfe-cherry-b_black_1080': 'teaser-customer-first-experiences.jpg',
+  'merkle-gtm-shape_ble-camellia_black_1080': 'teaser-brand-loyalty-engagement.jpg',
 };
+
+// purely decorative images: empty alt so screen readers skip them
+const DECORATIVE = new Set([
+  'merkle-gtm-shape_gba-lotus_black_1080',
+  'merkle-gtm_shape_frt-chrys_black_1080',
+  'merkle-gmt-shape_cfe-cherry-b_black_1080',
+  'merkle-gtm-shape_ble-camellia_black_1080',
+]);
 
 // alt text for source images published without one
 const MISSING_ALT = {
@@ -57,8 +72,55 @@ function damImage(img) {
   const file = DAM_ASSETS[name];
   const el = img.ownerDocument.createElement('img');
   el.src = file ? `${DAM_FOLDER}/${file}` : img.src;
-  el.alt = ALT_OVERRIDE[name] || img.getAttribute('alt') || MISSING_ALT[name] || '';
+  el.alt = DECORATIVE.has(name) ? ''
+    : ALT_OVERRIDE[name] || img.getAttribute('alt') || MISSING_ALT[name] || '';
   return el;
+}
+
+/**
+ * Teaser block ("Built for the experience economy"): one row per teaser item
+ *   | image (decorative) | title (h3) | text |
+ * Preceded by the section heading and intro; the section is Dark + Centered.
+ */
+function buildTeasers(document) {
+  const intro = [...document.querySelectorAll('.cmp-teaser__title')]
+    .find((h) => text(h) === 'Built for the experience economy')?.closest('.teaser');
+  if (!intro) return [];
+  const els = [];
+  const h2 = document.createElement('h2');
+  h2.textContent = text(intro.querySelector('.cmp-teaser__title'));
+  els.push(h2);
+  const introText = text(intro.querySelector('.cmp-teaser__description'));
+  if (introText) {
+    const p = document.createElement('p');
+    p.textContent = introText;
+    els.push(p);
+  }
+
+  const cells = [['Teaser']];
+  let el = intro.nextElementSibling;
+  while (el?.matches('.container') && el.querySelector('.cmp-image') && el.querySelector('.cmp-text')) {
+    // the image may still be lazy (data-cmp-src) when the page is captured
+    let img = el.querySelector('.cmp-image img');
+    if (!img?.getAttribute('src')) {
+      img = document.createElement('img');
+      img.src = el.querySelector('[data-cmp-src]')?.getAttribute('data-cmp-src') || '';
+    }
+    const title = text(el.querySelector('.cmp-text h1, .cmp-text h2, .cmp-text h3, .cmp-text h4, .cmp-text h5, .cmp-text h6'));
+    const h3 = document.createElement('h3');
+    h3.textContent = title;
+    const body = [...el.querySelectorAll('.cmp-text p')].filter((p) => text(p)).map((p) => {
+      const np = document.createElement('p');
+      np.textContent = text(p);
+      return np;
+    });
+    const image = damImage(img);
+    cells.push([image ? [image] : '', title ? h3 : '', body]);
+    el = el.nextElementSibling;
+  }
+  els.push(WebImporter.DOMUtils.createTable(cells, document));
+  els.push(WebImporter.DOMUtils.createTable([['Section Metadata'], ['style', 'theme-dark, centered']], document));
+  return els;
 }
 
 /**
@@ -231,7 +293,11 @@ export default {
     const featureCards = buildFeatureCards(document);
     if (featureCards.length) main.append(document.createElement('hr'), ...featureCards);
 
-    // third section: "Our work in action" case cards on a dark section
+    // third section: "Built for the experience economy" teasers (dark, centered)
+    const teasers = buildTeasers(document);
+    if (teasers.length) main.append(document.createElement('hr'), ...teasers);
+
+    // fourth section: "Our work in action" case cards on a dark section
     const caseCards = buildCaseCards(document);
     if (caseCards.length) main.append(document.createElement('hr'), ...caseCards);
 

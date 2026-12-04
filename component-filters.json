@@ -17,6 +17,7 @@
       "cards",
       "feature-cards",
       "carousel-cards",
+      "teaser",
       "columns",
       "fragment"
     ]
@@ -58,6 +59,12 @@
     "id": "hero-carousel",
     "components": [
       "hero-carousel-slide"
+    ]
+  },
+  {
+    "id": "teaser",
+    "components": [
+      "teaser-item"
     ]
   }
 ]
